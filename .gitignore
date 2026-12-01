@@ -1,0 +1,8 @@
+STORYTELLER_SECRET_KEY.txt
+server/data/
+.env
+*.key
+*.m4b
+*.epub
+*.pem
+*.mp3

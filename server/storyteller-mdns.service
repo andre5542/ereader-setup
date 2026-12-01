@@ -1,0 +1,14 @@
+[Unit]
+Description=Publish storyteller.local with Avahi
+Requires=avahi-daemon.service
+After=avahi-daemon.service network-online.target
+Wants=network-online.target
+
+[Service]
+# Replace SERVER_LAN_IP with the server's fixed home network address.
+ExecStart=/usr/bin/avahi-publish -a -R storyteller.local SERVER_LAN_IP
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
