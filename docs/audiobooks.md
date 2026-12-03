@@ -57,6 +57,6 @@ Kokoro.
 
 ## Automation
 
-A draft script, kept for its own repo (`storyteller-kokoro`), narrates with audiblez,
-uploads both files and starts alignment. Not yet run against a real server. Its
-README has the usage.
+[storyteller-kokoro](https://github.com/andre5542/storyteller-kokoro) picks books
+from Storyteller that have no audio, narrates them with Kokoro, uploads the
+`.m4b` and starts alignment. Its README has the usage.
