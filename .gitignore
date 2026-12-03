@@ -6,3 +6,4 @@ server/data/
 *.epub
 *.pem
 *.mp3
+components/

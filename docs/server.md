@@ -17,7 +17,8 @@ backups.
 
 ## Storyteller
 
-Use [`server/compose.yaml`](../server/compose.yaml). From the `server/` folder:
+Install Docker (`sudo pacman -S --needed docker docker-compose`, then
+`sudo systemctl enable --now docker`). Use [`server/compose.yaml`](../server/compose.yaml). From the `server/` folder:
 
 ```bash
 openssl rand -base64 32 > STORYTELLER_SECRET_KEY.txt   # once; never commit it

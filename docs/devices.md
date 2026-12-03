@@ -45,7 +45,8 @@ reference for the relay.
 
 ## Kindle
 
-Needs a jailbreak ([guide](https://kindlemodding.org/)) and KOReader.
+Needs a jailbreak and KOReader. Follow
+[kindlemodding.org/jailbreaking](https://kindlemodding.org/jailbreaking/) first.
 
 1. Install the [Storyteller plugin](https://github.com/xrishox/Storyteller-Koreader-Plugin)
    in `koreader/plugins/`.
@@ -65,7 +66,7 @@ Needs a jailbreak ([guide](https://kindlemodding.org/)) and KOReader.
 
 ## Xteink (CrossInk, `feat/storyteller-sync`)
 
-Tested in the simulator only when last reported. Back up the current firmware
+**Tested in emulation only**, not on real hardware. Back up the current firmware
 before flashing.
 
 1. In the sync settings, choose **Storyteller** as the sync server type.

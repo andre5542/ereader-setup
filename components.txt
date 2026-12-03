@@ -1,0 +1,5 @@
+# name  git-url  ref (branch or tag)  -- used by bootstrap.sh
+storyteller        https://github.com/andre5542/storyteller.git         main
+storyteller-kokoro https://github.com/andre5542/storyteller-kokoro.git  main
+crossink           https://github.com/andre5542/CrossInk.git            feat/storyteller-sync
+crosspoint-simulator https://github.com/andre5542/crosspoint-simulator.git main

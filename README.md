@@ -50,6 +50,7 @@ flowchart TD
 
 ## Docs
 
+- [Set up from scratch](docs/setup.md)
 - [Devices: relay, `storyteller.local`, Kindle, Xteink](docs/devices.md)
 - [Server: Storyteller, Tailscale, whisper.cpp](docs/server.md)
 - [Audiobooks with Kokoro](docs/audiobooks.md)
