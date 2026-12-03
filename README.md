@@ -26,16 +26,6 @@ flowchart TD
   class tts,whisper optional
 ```
 
-## Use cases
-
-| Use case | How it works | Still open |
-|---|---|---|
-| Xteink on the go | Phone hotspot and relay; CrossInk syncs with Storyteller | Test on real hardware |
-| Kindle at home | KOReader reaches the server directly or through the phone | None |
-| Audiobooks anywhere | Own audiobook or Kokoro, aligned by Storyteller, played on the phone | One-step AI audiobook |
-| Read-later articles | Readeck or Wallabag | Choose one and set it up |
-| Large libraries on the phone | Storyteller+ **Library** screen (home > All books) | Check with a real library |
-
 ## Components
 
 | Component | Where it lives |
