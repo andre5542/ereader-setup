@@ -1,34 +1,22 @@
 # AI audiobooks with Kokoro
 
-[audiblez](https://github.com/santinic/audiblez) turns an EPUB into a
-chaptered `.m4b` with the Kokoro-82M voice model. Use your own DRM-free books.
+The Kokoro-82M voice model turns an EPUB into a chaptered `.m4b`. Use your own DRM-free books.
 
-## Install (Arch)
+## Install and run
 
-```bash
-sudo pacman -S --needed ffmpeg espeak-ng uv
-uv tool install --python 3.12 audiblez
-```
+Use [storyteller-kokoro](https://github.com/andre5542/storyteller-kokoro). It
+runs Kokoro directly, so there is nothing else to install. Its README has the
+setup (`setup.sh`, credentials file) and usage.
 
-audiblez 0.4.9 needs a Python version below 3.13. Without `ffmpeg` you get chapter WAV files but no `.m4b`.
-
-## Make a book
+To narrate one EPUB by hand:
 
 ```bash
-audiblez book.epub -v af_heart -o out/            # CPU
-audiblez book.epub -v af_heart -o out/ --cuda     # with CUDA
-audiblez book.epub -v af_heart -o out/ --pick     # choose chapters
+.venv/bin/python build.py book.epub --voice af_heart            # whole book
+.venv/bin/python build.py book.epub --only 1 --voice af_heart   # one chapter, to judge the voice
 ```
 
-`--speed` (`-s`) accepts 0.5 to 2.0. Start with `--pick` and one short chapter
-to judge the voice.
-
-`--cuda` needs a GPU with CUDA support. Check that PyTorch sees it:
-
-```bash
-~/.local/share/uv/tools/audiblez/bin/python -c \
-  "import torch; print(torch.cuda.is_available())"
-```
+Without `ffmpeg` you get chapter tracks but no `.m4b`. For a GPU, install a
+CUDA build of PyTorch instead of the CPU one in `setup.sh`.
 
 ## Voices
 
@@ -57,6 +45,5 @@ Kokoro.
 
 ## Automation
 
-[storyteller-kokoro](https://github.com/andre5542/storyteller-kokoro) picks books
-from Storyteller that have no audio, narrates them with Kokoro, uploads the
-`.m4b` and starts alignment. Its README has the usage.
+storyteller-kokoro also does the whole loop: it picks books from Storyteller
+that have no audio, narrates them, uploads the `.m4b` and starts alignment.
