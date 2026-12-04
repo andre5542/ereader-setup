@@ -26,7 +26,61 @@ docker compose up -d
 ```
 
 Open `http://localhost:8001` and create the admin account. Once it works,
-replace `latest` with the exact version tag you tested.
+replace `latest` with the exact version tag you tested, or follow
+[Running the fork's server image](#running-the-forks-server-image).
+
+## Running the fork's server image
+
+The fork's server has features the stock image lacks (reading stats, a sync log,
+position fixes, OPDS cover fixes), so build and run its image instead of
+`latest`. Record the commit you built from in the image tag.
+
+1. **Fetch the LFS files the image needs.** The repo keeps about 2 GB of test
+   fixtures in Git LFS, and the build only needs the aligner prebuilds. Without
+   them the install falls back to compiling a source folder that isn't in the
+   image yet and fails.
+
+   ```bash
+   git lfs install --local
+   git lfs pull --include="libraries/align/prebuilds/**,libraries/epub/vendors/**"
+   ```
+
+2. **Build on a machine with enough RAM.** A small NAS can run out of memory
+   during the Next.js build. Use the same CPU architecture as the server.
+
+   ```bash
+   docker build --build-arg BASE_TAG=main \
+     --build-arg CI_COMMIT_TAG=fork-<short-sha> \
+     -t storyteller-fork:<short-sha> .
+   ```
+
+3. **Move it to the server.** Either push to a registry, or pipe it over ssh:
+
+   ```bash
+   docker save storyteller-fork:<short-sha> | ssh <server> docker load
+   ```
+
+4. **Back up the database first.** Upgrades run migrations forward only. Stop
+   the container, then copy `storyteller.db`, `storyteller.db-wal` and
+   `storyteller.db-shm` plus your compose file to a dated folder. The book files
+   stay where they are.
+
+5. **Switch the image** in `compose.yaml` to `storyteller-fork:<short-sha>` and
+   run `docker compose up -d`. Check the logs until the migrations finish.
+
+To roll back, restore the backed-up database files and point the image back at
+the previous tag.
+
+After uploading a book, if its cover is missing, rescan that book
+(`POST /api/v2/books/<uuid>/scan`). Upload processing may look for the epub at
+its old location after moving it.
+
+### Transcription from another machine
+
+If the server is a low-power NAS, point **Transcription settings** at a
+whisper.cpp server on another computer (engine `whisper-server`, base URL
+`http://<that-machine>:8080`). The server doesn't need to be on when nothing is
+being aligned.
 
 ## Tailscale (Arch)
 
