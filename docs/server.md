@@ -96,14 +96,14 @@ instead of replacing the policy, so you don't lock out other devices.
 
 ## Publish `storyteller.local`
 
-This lets e-readers use the same address at home. Give the server a fixed LAN
-IP (DHCP reservation), then:
+This lets e-readers use the same address at home. The unit publishes the
+server's current LAN address by itself (give the server a DHCP reservation so it
+doesn't change):
 
 ```bash
 sudo pacman -S --needed avahi
 sudo systemctl enable --now avahi-daemon
 sudo cp storyteller-mdns.service /etc/systemd/system/
-sudoedit /etc/systemd/system/storyteller-mdns.service   # set the LAN IP
 sudo systemctl daemon-reload
 sudo systemctl enable --now storyteller-mdns
 ```

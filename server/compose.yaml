@@ -1,11 +1,16 @@
 services:
   web:
+    # Upstream image. To run a build of your own fork instead (see docs/server.md),
+    # replace with e.g.  image: storyteller-fork:<short-sha>
     image: registry.gitlab.com/storyteller-platform/storyteller:latest
     restart: unless-stopped
+    # Optional: run as the user that owns ./data (check with `ls -ln data`).
+    # user: "1000:1001"
     volumes:
       - ./data:/data:rw
     environment:
       - STORYTELLER_SECRET_KEY_FILE=/run/secrets/secret_key
+      # - FORCE_USER_SETTING=1   # only with `user:` above
     ports:
       - "8001:8001"
     secrets:

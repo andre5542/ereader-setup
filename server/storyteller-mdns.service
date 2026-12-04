@@ -5,8 +5,10 @@ After=avahi-daemon.service network-online.target
 Wants=network-online.target
 
 [Service]
-# Replace SERVER_LAN_IP with the server's fixed home network address.
-ExecStart=/usr/bin/avahi-publish -a -R storyteller.local SERVER_LAN_IP
+# Publishes this host's current LAN address (the source address of the default route),
+# so no editing is needed. To pin a fixed address instead, replace the whole ExecStart
+# with:  ExecStart=/usr/bin/avahi-publish -a -R storyteller.local 192.168.1.50
+ExecStart=/bin/sh -c "exec /usr/bin/avahi-publish -a -R storyteller.local $$(ip -4 route get 1.1.1.1 | cut -d' ' -f7)"
 Restart=always
 RestartSec=10
 
