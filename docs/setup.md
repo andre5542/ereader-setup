@@ -35,10 +35,10 @@ the `.local` patch in [devices.md](devices.md#kindle).
 
 ## 4. Xteink (optional)
 
-The CrossInk `feat/storyteller-sync` branch has **only been tested in the
+CrossInk (`main`) has **only been tested in the
 simulator**, not on a real device. Build and test it in
 `components/crosspoint-simulator` first; flashing real hardware is at your own
-risk. See [devices.md](devices.md#xteink-crossink-featstoryteller-sync).
+risk. See [devices.md](devices.md#xteink-crossink).
 
 ## 5. AI narration (optional)
 

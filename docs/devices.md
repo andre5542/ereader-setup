@@ -1,5 +1,24 @@
 # Devices
 
+## What syncs
+
+| | Reading position | Highlights and notes |
+|---|---|---|
+| Phone (Storyteller+) | With the Storyteller server | Stay in the app |
+| Kindle (KOReader) | With the server through the plugin | Stay in KOReader |
+| Xteink (CrossInk) | With the server; simulator-tested only | Stay on the device until a notes sync is set up |
+
+## Connections
+
+Every device reaches the server one of two ways:
+
+- **Relay on an allowed Wi-Fi or hotspot.** The phone shares its Tailscale
+  connection with the Kindle and Xteink on its hotspot or on a Wi-Fi network
+  you allowed. See [Phone relay](#phone-relay).
+- **Home network, once `storyteller.local` is set up.** The phone, Kindle and
+  Xteink all reach the server directly. See
+  [server.md](server.md#publish-storytellerlocal).
+
 ## Addresses
 
 | From | Storyteller address |
@@ -64,7 +83,7 @@ Needs a jailbreak and KOReader. Follow
   couldn't start, or replied to the Kindle.
 - On the Kindle: `grep mdns-local /mnt/us/koreader/crash.log`.
 
-## Xteink (CrossInk, `feat/storyteller-sync`)
+## Xteink (CrossInk)
 
 **Tested in emulation only**, not on real hardware. Back up the current firmware
 before flashing.
