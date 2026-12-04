@@ -25,15 +25,14 @@ openssl rand -base64 32 > STORYTELLER_SECRET_KEY.txt   # once; never commit it
 docker compose up -d
 ```
 
-Open `http://localhost:8001` and create the admin account. Once it works,
-replace `latest` with the exact version tag you tested, or follow
-[Running the fork's server image](#running-the-forks-server-image).
+Open `http://localhost:8001` and create the admin account. Then switch to the
+fork's image, see [Running the fork's server image](#running-the-forks-server-image).
 
 ## Running the fork's server image
 
 The fork's server has features the stock image lacks (reading stats, a sync log,
-position fixes, OPDS cover fixes), so build and run its image instead of
-`latest`. Record the commit you built from in the image tag.
+position fixes, OPDS cover fixes), so build and run its image from `main`
+instead of the stock `latest`.
 
 1. **Fetch the LFS files the image needs.** The repo keeps about 2 GB of test
    fixtures in Git LFS, and the build only needs the aligner prebuilds. Without

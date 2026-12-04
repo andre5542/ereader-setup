@@ -20,8 +20,10 @@ flowchart TD
   whisper["whisper.cpp<br/>transcription (optional, separate server)"] -- used for alignment --> server
   server <-- "Tailscale" --> phone["Phone: Storyteller+<br/>read, listen, relay"]
   phone <-- "relay on an allowed Wi-Fi or hotspot" --> kindle["Kindle + KOReader"]
+  phone <-- "relay on an allowed Wi-Fi or hotspot" --> xteink["Xteink + CrossInk"]
+  server <-- "home network, once storyteller.local is set up" --> phone
   server <-- "home network, once storyteller.local is set up" --> kindle
-  phone <-- "relay on hotspot" --> xteink["Xteink + CrossInk branch"]
+  server <-- "home network, once storyteller.local is set up" --> xteink
   classDef optional stroke-dasharray: 2 4
   class tts,whisper optional
 ```
@@ -31,23 +33,22 @@ flowchart TD
 | Component | Where it lives |
 |---|---|
 | Storyteller+ phone app and relay | [andre5542/storyteller](https://github.com/andre5542/storyteller) |
-| Storyteller server | [docs/server.md](docs/server.md). Record the image tag you run. |
-| Kindle `.local` patch | [`koreader/2-mdns-local.lua`](https://github.com/andre5542/storyteller/blob/main/koreader/2-mdns-local.lua) |
+| Storyteller server | [docs/server.md](docs/server.md), built from the fork's `main` |
+| Kindle `.local` patch | [`koreader/2-mdns-local.lua`](https://github.com/andre5542/storyteller/blob/main/koreader/2-mdns-local.lua). Uses mDNS to resolve `storyteller.local` to the server or the phone's relay, whichever is available |
 | Kindle sync plugin | [xrishox/Storyteller-Koreader-Plugin](https://github.com/xrishox/Storyteller-Koreader-Plugin) (the one the relay README uses), v1.1.2 |
-| Xteink firmware | [andre5542/CrossInk](https://github.com/andre5542/CrossInk), branch `feat/storyteller-sync` (not merged) |
+| Xteink firmware | [andre5542/CrossInk](https://github.com/andre5542/CrossInk), `main` |
 | Kokoro narration script | [andre5542/storyteller-kokoro](https://github.com/andre5542/storyteller-kokoro) |
 | Firmware testing | [andre5542/crosspoint-simulator](https://github.com/andre5542/crosspoint-simulator) |
 
 ## Docs
 
 - [Set up from scratch](docs/setup.md)
-- [Devices: relay, `storyteller.local`, Kindle, Xteink](docs/devices.md)
+- [Devices: what syncs, relay, `storyteller.local`, Kindle, Xteink](docs/devices.md)
 - [Server: Storyteller, Tailscale, whisper.cpp](docs/server.md)
 - [Audiobooks with Kokoro](docs/audiobooks.md)
-- [What syncs](docs/sync.md)
 
 ## To confirm
 
 - [ ] New server setup. See [server.md](docs/server.md#new-server).
-- [ ] Storyteller image tag and transcription settings.
+- [ ] Storyteller transcription settings.
 - [ ] E-reader firmware versions.
