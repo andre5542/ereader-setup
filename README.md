@@ -36,7 +36,7 @@ flowchart TD
 | Storyteller server | [docs/server.md](docs/server.md), built from the fork's `main` |
 | Kindle `.local` patch | [`koreader/2-mdns-local.lua`](https://github.com/andre5542/storyteller/blob/main/koreader/2-mdns-local.lua). Uses mDNS to resolve `storyteller.local` to the server or the phone's relay, whichever is available |
 | Kindle sync plugin | [xrishox/Storyteller-Koreader-Plugin](https://github.com/xrishox/Storyteller-Koreader-Plugin) (the one the relay README uses), v1.1.2 |
-| Xteink firmware | [andre5542/CrossInk](https://github.com/andre5542/CrossInk), `main` |
+| Xteink firmware | [andre5542/crossInk-storyteller](https://github.com/andre5542/crossInk-storyteller), `main` |
 | Kokoro narration script | [andre5542/storyteller-kokoro](https://github.com/andre5542/storyteller-kokoro) |
 | Firmware testing | [andre5542/crosspoint-simulator](https://github.com/andre5542/crosspoint-simulator) |
 
