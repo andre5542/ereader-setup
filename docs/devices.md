@@ -2,11 +2,14 @@
 
 ## What syncs
 
-| | Reading position | Highlights and notes |
-|---|---|---|
-| Phone (Storyteller+) | With the Storyteller server | Stay in the app |
-| Kindle (KOReader) | With the server through the plugin | Stay in KOReader |
-| Xteink (CrossInk) | With the server; simulator-tested only | Stay on the device until a notes sync is set up |
+| | Reading position | Highlights, notes and bookmarks | Reading time |
+|---|---|---|---|
+| Phone (Storyteller+) | With the Storyteller server | With the fork's server, Nightly 2.12.0-b39 or later | Counted by the fork's server from the app's positions |
+| Kindle (KOReader) | With the server through the plugin | With the fork's server, plugin 1.2.0 or later | With the fork's server, plugin 1.2.0 or later |
+| Xteink (CrossInk) | With the server | With the fork's server, Nightly 2.0.0.56 or later (`Sync Clippings`) | With the fork's server, Nightly 2.0.0.56 or later (`Include Stats`) |
+| Garmin watch (WatchShelf) | With the fork's server only, alpha | | |
+
+Which versions go together: [README](../README.md#versions-that-work-together).
 
 ## Connections
 
@@ -67,8 +70,10 @@ reference for the relay.
 Needs a jailbreak and KOReader. Follow
 [kindlemodding.org/jailbreaking](https://kindlemodding.org/jailbreaking/) first.
 
-1. Install the [Storyteller plugin](https://github.com/xrishox/Storyteller-Koreader-Plugin)
-   in `koreader/plugins/`.
+1. Install the [Storyteller plugin](https://github.com/andre5542/storyteller-koreader-plugin)
+   (this setup's fork of [xrishox's plugin](https://github.com/xrishox/Storyteller-Koreader-Plugin))
+   in `koreader/plugins/` as `storyteller.koplugin`. It can update itself
+   from its own menu (**Plugin updates**).
 2. Copy [`2-mdns-local.lua`](https://github.com/andre5542/storyteller/blob/main/koreader/2-mdns-local.lua)
    to `koreader/patches/` and restart KOReader. The Kindle can't look up
    `.local` names without it. The patch also adds a firewall rule for the
@@ -85,7 +90,8 @@ Needs a jailbreak and KOReader. Follow
 
 ## Xteink (CrossInk)
 
-**Tested in emulation only**, not on real hardware. Back up the current firmware
+Tested on an Xteink X3 (the stable release) and in the simulator; the other
+Xteink models have only run in the simulator. Back up the current firmware
 before flashing.
 
 1. In the sync settings, choose **Storyteller** as the sync server type.
@@ -94,6 +100,9 @@ before flashing.
 4. Browse books in **File Transfer > Storyteller**. `Download all` queues every
    book in a list; leaving the screen pauses it.
 
-Reading stats and clippings stay on the device with Storyteller sync.
-Whether this firmware resolves `storyteller.local` on real hardware is
-unconfirmed. If it doesn't, use the phone's current IP address.
+With the fork's server, Nightly 2.0.0.56 and later can also send clippings
+(`Sync Clippings`) and reading time (`Include Stats`); older builds, or
+upstream Storyteller, keep them on the device. Whether this firmware resolves
+`storyteller.local` on real hardware is unconfirmed. If it doesn't, use the
+phone's current IP address. The Nightly self-test (2.1.0.61 and later,
+`Settings > System > Advanced > Self-test`) checks both addresses.
