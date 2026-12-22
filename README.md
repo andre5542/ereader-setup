@@ -19,7 +19,7 @@ flowchart TD
   owned["Audiobook you own"] -- upload --> server
   tts["Kokoro AI narration"] -- upload --> server
   server["Storyteller server :8001<br/>library, alignment, reading position"]
-  whisper["whisper.cpp<br/>transcription (optional, separate server)"] -- used for alignment --> server
+  ghost["ghost-story on a faster PC<br/>speech analysis (optional)"] -- used for alignment --> server
   server <-- "Tailscale" --> phone["Phone: Storyteller+<br/>read, listen, relay"]
   phone <-- "relay on an allowed Wi-Fi or hotspot" --> kindle["Kindle + KOReader"]
   phone <-- "relay on an allowed Wi-Fi or hotspot" --> xteink["Xteink + CrossInk"]
@@ -28,7 +28,7 @@ flowchart TD
   server <-- "home network, once storyteller.local is set up" --> xteink
   server <-- "/api/watch" --> watch["Garmin watch: WatchShelf<br/>(optional, alpha)"]
   classDef optional stroke-dasharray: 2 4
-  class tts,whisper,watch optional
+  class tts,ghost,watch optional
 ```
 
 ## Components
@@ -94,11 +94,12 @@ the Kindle plugin 1.3.0 on the Kindle, and WatchShelf on a watch.
 
 - [Set up from scratch](docs/setup.md)
 - [Devices: what syncs, relay, `storyteller.local`, Kindle, Xteink](docs/devices.md)
-- [Server: Storyteller, Tailscale, whisper.cpp](docs/server.md)
+- [Server: Storyteller, alignment, Tailscale](docs/server.md)
 - [Audiobooks with Kokoro](docs/audiobooks.md)
 
 ## To confirm
 
 - [ ] New server setup. See [server.md](docs/server.md#new-server).
-- [ ] Storyteller transcription settings.
+- [ ] Storyteller alignment settings: on the server or on another PC. See
+      [server.md](docs/server.md#alignment).
 - [ ] The Kindle plugin version installed on the Kindle.

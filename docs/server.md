@@ -1,14 +1,16 @@
 # Server
 
-These steps follow the Storyteller **2.x** docs. The 3.0 beta has a different
-aligner, so check its docs if you move to it.
+These steps are for the fork's image or the Storyteller **3** beta. Both line
+books up with the CTC aligner only: the older Whisper aligner was removed in
+3.0.0-beta.69, and from the fork's image on December 21, 2026. The stock `latest`
+image is still Storyteller 2.14, which uses its own built-in Whisper and has
+none of the settings under [Alignment](#alignment).
 
 ## New server
 
 The server will also act as a NAS. Before choosing a machine, check that every
-image you need supports its processor architecture. On a low-power machine,
-transcription may need to run on another computer; see Storyteller's
-[resource guide](https://storyteller-platform.dev/docs/installation/resources/).
+image you need supports its processor architecture. A low-power machine can hand
+the heaviest part of alignment to another computer, see [Alignment](#alignment).
 
 For NAS software, OpenMediaVault runs on Debian, so install that first rather
 than Arch. The Tailscale and mDNS commands below are for Arch; package names and
@@ -74,12 +76,57 @@ After uploading a book, if its cover is missing, rescan that book
 (`POST /api/v2/books/<uuid>/scan`). Upload processing may look for the epub at
 its old location after moving it.
 
-### Transcription from another machine
+## Alignment
 
-If the server is a low-power NAS, point **Transcription settings** at a
-whisper.cpp server on another computer (engine `whisper-server`, base URL
-`http://<that-machine>:8080`). The server doesn't need to be on when nothing is
-being aligned.
+To line audio up with text, Storyteller runs a small speech model over the
+audiobook, then matches the result to the book. Only the first part can run on
+another computer. The settings are in **Settings > Processing > Alignment**,
+under **Transcription location**.
+
+The default model covers English, French and about 15 other languages. Other
+languages use a much larger one. Storyteller picks it from the book's language,
+so check that the language is right before aligning.
+
+### On this server (default)
+
+Nothing to install. Set **Device** to **CPU** unless the container has a working
+GPU. Servers upgraded from Storyteller 2 can be left on **GPU (WebGPU)**, which
+is far slower than the CPU when there is no graphics card.
+
+Try one book this way first. If it's too slow, or the server runs out of memory,
+use another computer.
+
+### On another computer
+
+[ghost-story](https://github.com/andre5542/storyteller/blob/main/libraries/ghost-story/README.md),
+Storyteller's own tool, does the speech model part there. It needs Node 24 or
+newer and ffmpeg. On Arch:
+
+```bash
+sudo pacman -S --needed nodejs npm ffmpeg
+node --version          # must be 24 or newer
+openssl rand -hex 32    # makes an API key; keep it for the next steps
+npx --allow-scripts=onnxruntime-node @storyteller/ghost-story@latest \
+  serve --device cpu --api-key <the key>
+```
+
+It prints the addresses it listens on, port 8765. The first book also downloads
+the model. Then in Storyteller:
+
+| Setting | Value |
+|---|---|
+| Transcription location | On another server |
+| Server URL | `http://<that computer's address>:8765` |
+| API key | the key from above |
+
+Press **Test connection**. It should answer "Connected, runs on CPU".
+
+- For a GPU, use `--device cuda` (NVIDIA) or try `--device webgpu` (AMD, Intel).
+  Time the same short book on the CPU too, because WebGPU can be slower.
+- The computer must be on while a book is being aligned, or that book fails. It
+  can be off the rest of the time.
+- The connection isn't encrypted. Use a LAN or Tailscale address, and allow TCP
+  8765 only from the server.
 
 ## Tailscale (Arch)
 
@@ -110,85 +157,8 @@ sudo systemctl enable --now storyteller-mdns
 
 If you run a firewall, allow UDP 5353 and TCP 8001 from the LAN.
 
-## whisper.cpp
-
-Storyteller transcribes the audio to line it up with the text. It can do that
-itself, or send it to a separate whisper.cpp server.
-
-**Try the built-in CPU engine first.** GPU support varies by card, and
-Storyteller's docs warn that Vulkan is often slower than CPU only. If you try a
-GPU, time the same short book both ways.
-
-For English start with `tiny.en`; for other languages, `large-v3-turbo`. If
-alignment is poor with a tiny model, use a larger one.
-
-### Option A: Storyteller's Vulkan image
-
-In `compose.yaml`, use the `latest-vulkan` image and add:
-
-```yaml
-    devices:
-      - /dev/dri:/dev/dri
-    group_add:
-      - render
-      - video
-```
-
-### Option B: separate whisper.cpp server
-
-```bash
-sudo pacman -S --needed base-devel git cmake ffmpeg \
-  vulkan-icd-loader vulkan-headers shaderc spirv-headers
-git clone https://github.com/ggml-org/whisper.cpp.git
-cd whisper.cpp
-sh ./models/download-ggml-model.sh tiny.en
-cmake -B build -DGGML_VULKAN=1      # leave out the flag for CPU only
-cmake --build build -j --config Release
-./build/bin/whisper-server -m models/ggml-tiny.en.bin \
-  --host 172.17.0.1 --port 8080 \
-  --inference-path /audio/transcriptions --convert --suppress-nst
-```
-
-For Vulkan, also install the driver package for your GPU. The Arch package
-list is untested. The server has no login in this setup, so
-don't expose it to your network. `172.17.0.1` is Docker's usual host address on
-Linux; check yours with `ip -4 addr show docker0`. A firewall may need to allow
-the container's network to reach port 8080.
-
-In Storyteller's **Transcription settings**:
-
-| Setting | Value |
-|---|---|
-| Transcription engine | `whisper.cpp (remote)` |
-| Base URL | `http://host.docker.internal:8080` |
-| API key | empty |
-
-`compose.yaml` already maps `host.docker.internal`.
-
-- `--suppress-nst` is required by Storyteller's guide.
-- More than one processor can be much faster but may hurt alignment.
-- For a different machine, bind to its LAN or Tailscale address and use that
-  address in Base URL. Restrict who can reach the port.
-
-### Option C: ghost-story
-
-Storyteller's wrapper installs and runs whisper.cpp. It needs Node 24 or newer.
-Pick the variant that matches your system.
-
-```bash
-npm install -g @storyteller/ghost-story
-ghost-story install binary linux-x64-vulkan   # or linux-x64-cpu
-ghost-story install model tiny.en
-ghost-story server --variant linux-x64-vulkan -m tiny.en \
-  --host 172.17.0.1 --port 8080 --processors 1
-```
-
-Set `--processors` yourself: the fork's docs and code showed different
-defaults. Use the same Storyteller settings as option B.
-
 ## References
 
 - [Self-hosting](https://storyteller-platform.dev/docs/installation/self-hosting/)
-- [GPU acceleration](https://storyteller-platform.dev/docs/installation/gpu-configuration/)
-- [Compiling whisper.cpp for remote transcription](https://storyteller-platform.dev/docs/community-guides/remote-transcription-compiled-whisper/)
-- [ghost-story](https://storyteller-platform.dev/libraries/ghost-story/) (newer commands than the 2.x steps above)
+- [Offloading transcription](https://github.com/andre5542/storyteller/blob/main/applications/docs/docs/tut-offloading.mdx) (Storyteller 3)
+- [About the CTC aligner](https://github.com/andre5542/storyteller/blob/main/applications/docs/blog/20260920_quartznet.mdx)
