@@ -17,7 +17,7 @@ tags are pinned in [`components.txt`](../components.txt).
 
 Install Docker and Docker Compose, then follow [server.md](server.md): start
 Storyteller, create the admin account, add Tailscale, and optionally publish
-`storyteller.local` and set up transcription.
+`storyteller.local` and choose [where alignment runs](server.md#alignment).
 
 ## 2. Phone
 

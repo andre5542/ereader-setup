@@ -1,6 +1,7 @@
 services:
   web:
-    # Upstream image. To run a build of your own fork instead (see docs/server.md),
+    # Upstream image, still Storyteller 2.14. To run a build of your own fork
+    # instead (see docs/server.md),
     # replace with e.g.  image: storyteller-fork:<short-sha>
     image: registry.gitlab.com/storyteller-platform/storyteller:latest
     restart: unless-stopped
@@ -15,8 +16,6 @@ services:
       - "8001:8001"
     secrets:
       - secret_key
-    extra_hosts:
-      - "host.docker.internal:host-gateway" # for a whisper.cpp server on this host
 
 secrets:
   secret_key:
