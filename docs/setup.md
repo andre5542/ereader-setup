@@ -35,10 +35,17 @@ the `.local` patch in [devices.md](devices.md#kindle).
 
 ## 4. Xteink (optional)
 
-CrossInk (`main`) has **only been tested in the
-simulator**, not on a real device. Build and test it in
-`components/crosspoint-simulator` first; flashing real hardware is at your own
-risk. See [devices.md](devices.md#xteink-crossink).
+Install CrossInk's stable release (tested on an X3) as its
+[installation guide](https://github.com/andre5542/crossInk-storyteller/blob/main/docs/installation.md#installing-this-storyteller-fork)
+says. Nightlies are untested; try them in `components/crosspoint-simulator`
+first. Flashing real hardware is at your own risk. See
+[devices.md](devices.md#xteink-crossink).
+
+## 4b. Garmin watch (optional, alpha)
+
+WatchShelf has only run in Garmin's simulator. It needs the fork's server
+image. See its
+[install steps](https://github.com/andre5542/WatchShelf/blob/main/docs/storyteller-install.md).
 
 ## 5. AI narration (optional)
 
