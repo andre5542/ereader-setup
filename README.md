@@ -57,9 +57,9 @@ others, so what has to match is each device and the server.
 | Component | Stable | Newest build (not yet tested on a device) | Server it needs |
 |---|---|---|---|
 | Storyteller server | No numbered releases: run the fork's image, `ghcr.io/andre5542/storyteller:latest` | Same image, rebuilt on each merge to `main` | |
-| Storyteller+ app (Android) | [2.12.0-b28](https://github.com/andre5542/storyteller/releases/tag/v2.12.0-b28) (Dec 9) | Nightly [2.13.1-b45](https://github.com/andre5542/storyteller/releases/tag/v2.13.1-b45) (Dec 21) | Storyteller 3 beta or the fork. Gutenberg browsing and audio versions need the fork |
-| CrossInk on the Xteink | [2.0.0.52](https://github.com/andre5542/crossInk-storyteller/releases/tag/v2.0.0.52) (Dec 14) | Nightly [2.1.0.61](https://github.com/andre5542/crossInk-storyteller/releases/tag/v2.1.0.61) (Dec 22) | Storyteller 3 beta or the fork. Covers on the X3 and X4 need the fork |
-| Kindle plugin | No stable channel: each merge is a release. Newest is [1.3.0](https://github.com/andre5542/storyteller-koreader-plugin/releases/tag/v1.3.0) (Dec 21) | 1.3.0 | Storyteller 3 beta or the fork |
+| Storyteller+ app (Android) | [2.12.0-b28](https://github.com/andre5542/storyteller/releases/tag/v2.12.0-b28) (Dec 9) | Nightly [2.13.1-b46](https://github.com/andre5542/storyteller/releases/tag/v2.13.1-b46) (Dec 22) | Storyteller 3 beta or the fork. Gutenberg browsing and audio versions need the fork |
+| CrossInk on the Xteink | [2.0.0.52](https://github.com/andre5542/crossInk-storyteller/releases/tag/v2.0.0.52) (Dec 14) | Nightly [2.1.0.65](https://github.com/andre5542/crossInk-storyteller/releases/tag/v2.1.0.65) (Dec 22) | Storyteller 3 beta or the fork. Covers on the X3 and X4 need the fork |
+| Kindle plugin | No stable channel: each merge is a release. Newest is [1.3.1](https://github.com/andre5542/storyteller-koreader-plugin/releases/tag/v1.3.1) (Dec 22) | 1.3.1 | Storyteller 3 beta or the fork |
 | WatchShelf (StoryShelf alpha) | None yet | [watch-v0.3.1](https://github.com/andre5542/WatchShelf/releases/tag/watch-v0.3.1) (Dec 22), simulator only | The fork's server image from Dec 20 or later (`/api/watch`) |
 | Kokoro narration | No releases: `main` (Dec 3) | | Any Storyteller with the `/api/v2` book API |
 
@@ -88,7 +88,7 @@ KOReader's latest release. The watch API was checked the same day by replaying
 the watch app's requests, not on a watch.
 
 **Still to confirm on real devices:** CrossInk 2.1.0.60 and later on the X3,
-the Kindle plugin 1.3.0 on the Kindle, and WatchShelf on a watch.
+the Kindle plugin 1.3.0 and later on the Kindle, and WatchShelf on a watch.
 
 ## Docs
 
