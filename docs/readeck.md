@@ -1,14 +1,15 @@
 # Saved articles with Readeck
 
-Save an article in Firefox, read it on the Xteink without Wi-Fi.
-[Readeck](https://readeck.org/) keeps the articles on the server, and a plugin
-in CrossInk downloads them. No other firmware and no reboot into one.
+Save an article in Firefox, read it on the Xteink or the Kindle without Wi-Fi.
+[Readeck](https://readeck.org/) keeps the articles on the server. A plugin in
+CrossInk and one in KOReader download them. The Xteink needs no other firmware
+and no reboot into one.
 
 These steps are for home Wi-Fi. Reaching Readeck away from home through the
 phone relay isn't set up: the relay doesn't forward port 8000 by default, and
 this hasn't been tried.
 
-**Not yet tried on a real server or a real X3.** See
+**Not yet tried on a real server, X3 or Kindle.** See
 [what was tested](#what-was-tested).
 
 ## 1. Server
@@ -106,17 +107,102 @@ plugin's settings there also have:
 Progress goes back to Readeck when the X3 sleeps on the article, or the next
 time it is on Wi-Fi. It doesn't show there the moment you close the article.
 
+## 4. Kindle
+
+Needs KOReader, see [devices.md](devices.md#kindle). The plugin is
+[viktomas/readeck.koplugin](https://github.com/viktomas/readeck.koplugin), a fork
+of [iceyear's plugin](https://github.com/iceyear/readeck.koplugin). Know this
+before you install it:
+
+- **One author, no releases.** The steps below use the exact version that was
+  tested. Nothing updates it by itself.
+- **Why not the original:** it saves the wrong words, or nothing, for many
+  highlights after a link or italics. In the same test it got 3 of 8 right, and
+  the fork got 8 of 8.
+- **Finished articles leave the Kindle** at the next sync unless you change a
+  setting, see [Change these settings first](#change-these-settings-first).
+
+### Install
+
+1. Download [the tested version](https://github.com/viktomas/readeck.koplugin/archive/55c1a7f653aea10ebf2042a9dfbd9a017cc77277.zip)
+   (commit `55c1a7f`) and unzip it.
+2. Open the unzipped folder. Copy only the `readeck.koplugin` folder **inside
+   it** to `koreader/plugins/` on the Kindle, so that you have
+   `koreader/plugins/readeck.koplugin/main.lua`.
+3. Create an empty folder for the articles, for example `Readeck`. Use it for
+   nothing else: the plugin can delete files in it.
+4. Restart KOReader. The plugin is in the tools menu (the crossed tools), under
+   **Readeck**, sometimes on a second page.
+
+### Sign in
+
+1. In `Readeck > Settings > Configure Readeck server`, set the server URL to
+   `http://<server's LAN IP>:8000`.
+2. In `Readeck > Settings > Article selection`, set **Download folder** to the
+   folder from step 3 above.
+3. Open `Readeck > Settings > Authentication > Authorize with OAuth`. On your
+   phone or computer, open the address it shows (or scan **Show QR**), enter the
+   code and authorize.
+
+### Change these settings first
+
+In `Readeck > Settings > Article actions`:
+
+| Setting | Default | Set it to | Why |
+|---|---|---|---|
+| **Process completion actions when syncing** | On | **Off** | Otherwise a sync archives every article marked Finished **or On hold** in Readeck and removes it from the Kindle. Highlights are sent first |
+| **Sync reading progress to Readeck (beta)** | Off | **On** | Otherwise no progress goes either way |
+| **Remove local files missing from Readeck** | Off | Leave it off | On, it removes articles that you archived or deleted elsewhere |
+
+Then finished articles stay until you choose `Readeck > Process finished/read
+articles`. That archives them in Readeck, marks them 100% read and removes them
+from the Kindle.
+
+To send highlights without a full sync, turn on `Highlights > Sync highlights
+when closing a document`. It only works while the Kindle is on Wi-Fi.
+
+<img src="images/readeck-kindle-setup.png" width="800" alt="KOReader: signing in with a code, four downloaded articles, and the Article actions settings as advised" />
+
+### Read
+
+1. Choose `Readeck > Synchronize articles with server`. It downloads the 30
+   newest articles that aren't archived. There is no list to pick from: to
+   choose, set a tag in `Article selection > Only download articles with tag`.
+2. Open an article from the download folder. This needs no Wi-Fi.
+3. Sync again to send progress and highlights. Nothing is sent when the Kindle
+   sleeps.
+
+<img src="images/readeck-kindle-article.png" width="540" alt="The Readeck menu in KOReader, and a made-up article with highlights after a link and in italics" />
+
+Good to know:
+
+- **Coming from the X3:** a sync from the file list doesn't move the page, even
+  though it says the progress was updated. Open the article first, then sync: it
+  jumps to about where the X3 was. Scroll view doesn't have this problem.
+- **Progress only moves forward.** Going back a few pages isn't sent.
+- **A finished article** shows its last synced percentage in Readeck, not 100%,
+  until you process it as above.
+- **A highlight deleted on the Kindle comes back** at the next sync. Delete it
+  in both places before you sync.
+- **An article deleted from the folder comes back** as well, unless it's archived
+  or deleted in Readeck.
+- **Storyteller:** both plugins work side by side. The Storyteller plugin leaves
+  Readeck's articles alone.
+
 ## If something fails
 
 | Problem | Try |
 |---|---|
-| The X3 can't reach Readeck | Open the same address on a phone on the same Wi-Fi. If that works too, use the IP address instead of the name |
+| The X3 or the Kindle can't reach Readeck | Open the same address on a phone on the same Wi-Fi. If that works too, use the IP address instead of the name |
 | Readeck isn't in the plugin list | Check that plugins are enabled and that the folder isn't nested (`/plugins/readeck/readeck/`) |
 | The sign-in code expired | Click **Sign in** again for a new one |
 | A very long article restarts the X3 | Open it once more. A huge Wikipedia page did this in the emulator, then opened |
 | Progress stays at 0% in Readeck | Check that the build is 2.1.0.63 or later, then let the X3 sleep on the article near Wi-Fi |
+| Readeck isn't in KOReader's tools menu | Check that `koreader/plugins/readeck.koplugin/main.lua` exists, not `readeck.koplugin-55c1a7f.../`, then restart KOReader |
 
 ## What was tested
+
+### X3
 
 In CrossInk's X3 emulator on December 22, 2026, against a Readeck server built
 from source, with plugin 0.1.1:
@@ -132,6 +218,26 @@ from source, with plugin 0.1.1:
 | Installing from Plugin Hub | Not tried: the plugin was copied to the card. The Hub's catalog lists it as compatible | Not tried |
 | **Sync now**, tags and highlights | Not tried | Not tried |
 
+### Kindle
+
+In KOReader's Linux build 2026.07.1 on December 23, 2026, without a screen,
+against Readeck 0.23.6 built from source. The plugin's own tests that could run
+there passed, and so did separate ones written for this guide. The code was read
+first: it only contacts the Readeck server that you enter.
+
+| Step | KOReader on Linux | Real Kindle |
+|---|---|---|
+| Sign-in with a code, or with an API token | Works | Not tried |
+| Downloading articles and reading them with the server off | Works | Not tried |
+| Highlights and notes to Readeck and back, after links, in italics, in French | Works, 8 of 8 | Not tried |
+| Progress to Readeck | Works, at the next sync | Not tried |
+| Progress from Readeck | Only with the article open, or in scroll view | Not tried |
+| Finished articles with the settings above | They stay until you process them | Not tried |
+| Beside the Storyteller plugin 1.3.0 | Works, nothing sent to Storyteller for these articles | Not tried |
+| Speed, battery and Wi-Fi | Can't be tested there | Not tried |
+| `http://storyteller.local:8000` with the `.local` patch | Not tried | Not tried |
+
 Sources: Readeck's [configuration page](https://readeck.org/en/docs/configuration)
-and source code, the [plugin's README](https://github.com/TranquilMarmot/crosspoint-readeck#readme)
-and CrossInk's [plugin guide](https://github.com/andre5542/crossInk-storyteller/blob/main/docs/sd-plugins.md).
+and source code, the [plugin's README](https://github.com/TranquilMarmot/crosspoint-readeck#readme),
+the [KOReader plugin's README](https://github.com/viktomas/readeck.koplugin#readme)
+and code, and CrossInk's [plugin guide](https://github.com/andre5542/crossInk-storyteller/blob/main/docs/sd-plugins.md).

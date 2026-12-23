@@ -88,6 +88,8 @@ Needs a jailbreak and KOReader. Follow
   couldn't start, or replied to the Kindle.
 - On the Kindle: `grep mdns-local /mnt/us/koreader/crash.log`.
 
+To read articles saved in Firefox, see [readeck.md](readeck.md#4-kindle).
+
 ## Xteink (CrossInk)
 
 Tested on an Xteink X3 (the stable release) and in the simulator; the other
