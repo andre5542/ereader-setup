@@ -49,8 +49,8 @@ image. See its
 
 ## 4c. Articles saved in Firefox (optional)
 
-Read them on the Xteink with Readeck, a second small server. Not yet tried on a
-real device. Follow [readeck.md](readeck.md).
+Read them on the Xteink or the Kindle with Readeck, a second small server. Not
+yet tried on a real device. Follow [readeck.md](readeck.md).
 
 ## 5. AI narration (optional)
 

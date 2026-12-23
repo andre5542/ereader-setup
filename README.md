@@ -42,7 +42,7 @@ flowchart TD
 | Xteink firmware | [andre5542/crossInk-storyteller](https://github.com/andre5542/crossInk-storyteller) |
 | Garmin watch app | [andre5542/WatchShelf](https://github.com/andre5542/WatchShelf) (store name StoryShelf alpha), optional |
 | Kokoro narration script | [andre5542/storyteller-kokoro](https://github.com/andre5542/storyteller-kokoro), optional |
-| Saved articles from Firefox | [Readeck](https://readeck.org/) and the [crosspoint-readeck plugin](https://github.com/TranquilMarmot/crosspoint-readeck), optional. See [docs/readeck.md](docs/readeck.md) |
+| Saved articles from Firefox | [Readeck](https://readeck.org/) with the [crosspoint-readeck plugin](https://github.com/TranquilMarmot/crosspoint-readeck) on the Xteink and [viktomas/readeck.koplugin](https://github.com/viktomas/readeck.koplugin) on the Kindle, optional. See [docs/readeck.md](docs/readeck.md) |
 | Firmware testing | [andre5542/crosspoint-simulator](https://github.com/andre5542/crosspoint-simulator) |
 
 What each fork adds over its original: [Storyteller](https://github.com/andre5542/storyteller/blob/main/docs/fork-changes.md),
@@ -105,5 +105,5 @@ the Kindle plugin 1.3.0 and later on the Kindle, and WatchShelf on a watch.
 - [ ] Storyteller alignment settings: on the server or on another PC. See
       [server.md](docs/server.md#alignment).
 - [ ] The Kindle plugin version installed on the Kindle.
-- [ ] Readeck on the real server and X3. See
+- [ ] Readeck on the real server, X3 and Kindle. See
       [readeck.md](docs/readeck.md#what-was-tested).
