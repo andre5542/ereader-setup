@@ -42,12 +42,13 @@ flowchart TD
 | Xteink firmware | [andre5542/crossInk-storyteller](https://github.com/andre5542/crossInk-storyteller) |
 | Garmin watch app | [andre5542/WatchShelf](https://github.com/andre5542/WatchShelf) (store name StoryShelf alpha), optional |
 | Kokoro narration script | [andre5542/storyteller-kokoro](https://github.com/andre5542/storyteller-kokoro), optional |
-| Saved articles from Firefox | [Readeck](https://readeck.org/) with the [crosspoint-readeck plugin](https://github.com/TranquilMarmot/crosspoint-readeck) on the Xteink and [viktomas/readeck.koplugin](https://github.com/viktomas/readeck.koplugin) on the Kindle, optional. See [docs/readeck.md](docs/readeck.md) |
+| Saved articles from Firefox | [Readeck](https://readeck.org/) with the [crosspoint-readeck plugin](https://github.com/TranquilMarmot/crosspoint-readeck) on the Xteink and [andre5542/readeck-koplugin](https://github.com/andre5542/readeck-koplugin) on the Kindle, optional. See [docs/readeck.md](docs/readeck.md) |
 | Firmware testing | [andre5542/crosspoint-simulator](https://github.com/andre5542/crosspoint-simulator) |
 
 What each fork adds over its original: [Storyteller](https://github.com/andre5542/storyteller/blob/main/docs/fork-changes.md),
 [CrossInk](https://github.com/andre5542/crossInk-storyteller/blob/main/docs/fork-changes.md),
 [Kindle plugin](https://github.com/andre5542/storyteller-koreader-plugin/blob/main/docs/fork-changes.md),
+[Readeck Kindle plugin](https://github.com/andre5542/readeck-koplugin/blob/main/docs/fork-changes.md),
 [WatchShelf](https://github.com/andre5542/WatchShelf/blob/main/docs/fork-changes.md).
 
 ## Versions that work together
