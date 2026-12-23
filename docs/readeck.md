@@ -110,22 +110,24 @@ time it is on Wi-Fi. It doesn't show there the moment you close the article.
 ## 4. Kindle
 
 Needs KOReader, see [devices.md](devices.md#kindle). The plugin is
-[viktomas/readeck.koplugin](https://github.com/viktomas/readeck.koplugin), a fork
-of [iceyear's plugin](https://github.com/iceyear/readeck.koplugin). Know this
-before you install it:
+[andre5542/readeck-koplugin](https://github.com/andre5542/readeck-koplugin), this
+setup's fork of [viktomas's plugin](https://github.com/viktomas/readeck.koplugin),
+itself a fork of [iceyear's](https://github.com/iceyear/readeck.koplugin).
+[What it adds](https://github.com/andre5542/readeck-koplugin/blob/main/docs/fork-changes.md).
+Know this before you install it:
 
-- **One author, no releases.** The steps below use the exact version that was
-  tested. Nothing updates it by itself.
+- **No releases.** The fixes over iceyear's plugin come mostly from one author,
+  viktomas. Nothing updates it by itself: to update, install it again.
 - **Why not the original:** it saves the wrong words, or nothing, for many
   highlights after a link or italics. In the same test it got 3 of 8 right, and
-  the fork got 8 of 8.
+  viktomas's version, which this fork keeps, got 8 of 8.
 - **Finished articles leave the Kindle** at the next sync unless you change a
   setting, see [Change these settings first](#change-these-settings-first).
 
 ### Install
 
-1. Download [the tested version](https://github.com/viktomas/readeck.koplugin/archive/55c1a7f653aea10ebf2042a9dfbd9a017cc77277.zip)
-   (commit `55c1a7f`) and unzip it.
+1. Download [the fork's `main`](https://github.com/andre5542/readeck-koplugin/archive/refs/heads/main.zip)
+   and unzip it.
 2. Open the unzipped folder. Copy only the `readeck.koplugin` folder **inside
    it** to `koreader/plugins/` on the Kindle, so that you have
    `koreader/plugins/readeck.koplugin/main.lua`.
@@ -176,9 +178,9 @@ when closing a document`. It only works while the Kindle is on Wi-Fi.
 
 Good to know:
 
-- **Coming from the X3:** a sync from the file list doesn't move the page, even
-  though it says the progress was updated. Open the article first, then sync: it
-  jumps to about where the X3 was. Scroll view doesn't have this problem.
+- **Coming from the X3:** after a sync, the article opens on the page where the
+  X3 left it. Whole percents are synced, so it can be off by a page in a long
+  article.
 - **Progress only moves forward.** Going back a few pages isn't sent.
 - **A finished article** shows its last synced percentage in Readeck, not 100%,
   until you process it as above.
@@ -198,7 +200,7 @@ Good to know:
 | The sign-in code expired | Click **Sign in** again for a new one |
 | A very long article restarts the X3 | Open it once more. A huge Wikipedia page did this in the emulator, then opened |
 | Progress stays at 0% in Readeck | Check that the build is 2.1.0.63 or later, then let the X3 sleep on the article near Wi-Fi |
-| Readeck isn't in KOReader's tools menu | Check that `koreader/plugins/readeck.koplugin/main.lua` exists, not `readeck.koplugin-55c1a7f.../`, then restart KOReader |
+| Readeck isn't in KOReader's tools menu | Check that `koreader/plugins/readeck.koplugin/main.lua` exists, not `readeck-koplugin-main/`, then restart KOReader |
 
 ## What was tested
 
@@ -231,7 +233,7 @@ first: it only contacts the Readeck server that you enter.
 | Downloading articles and reading them with the server off | Works | Not tried |
 | Highlights and notes to Readeck and back, after links, in italics, in French | Works, 8 of 8 | Not tried |
 | Progress to Readeck | Works, at the next sync | Not tried |
-| Progress from Readeck | Only with the article open, or in scroll view | Not tried |
+| Progress from Readeck, article open or closed | Works, with this fork's fix | Not tried |
 | Finished articles with the settings above | They stay until you process them | Not tried |
 | Beside the Storyteller plugin 1.3.0 | Works, nothing sent to Storyteller for these articles | Not tried |
 | Speed, battery and Wi-Fi | Can't be tested there | Not tried |
@@ -239,5 +241,5 @@ first: it only contacts the Readeck server that you enter.
 
 Sources: Readeck's [configuration page](https://readeck.org/en/docs/configuration)
 and source code, the [plugin's README](https://github.com/TranquilMarmot/crosspoint-readeck#readme),
-the [KOReader plugin's README](https://github.com/viktomas/readeck.koplugin#readme)
+the [KOReader plugin's README](https://github.com/andre5542/readeck-koplugin#readme)
 and code, and CrossInk's [plugin guide](https://github.com/andre5542/crossInk-storyteller/blob/main/docs/sd-plugins.md).
