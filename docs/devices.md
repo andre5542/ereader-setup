@@ -106,3 +106,5 @@ upstream Storyteller, keep them on the device. Whether this firmware resolves
 `storyteller.local` on real hardware is unconfirmed. If it doesn't, use the
 phone's current IP address. The Nightly self-test (2.1.0.61 and later,
 `Settings > System > Advanced > Self-test`) checks both addresses.
+
+To read articles saved in Firefox, see [readeck.md](readeck.md).
