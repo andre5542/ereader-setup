@@ -47,6 +47,11 @@ WatchShelf has only run in Garmin's simulator. It needs the fork's server
 image. See its
 [install steps](https://github.com/andre5542/WatchShelf/blob/main/docs/storyteller-install.md).
 
+## 4c. Articles saved in Firefox (optional)
+
+Read them on the Xteink with Readeck, a second small server. Not yet tried on a
+real device. Follow [readeck.md](readeck.md).
+
 ## 5. AI narration (optional)
 
 ```bash

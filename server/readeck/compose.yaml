@@ -1,0 +1,14 @@
+# Readeck, a read-later server. See docs/readeck.md.
+# Kept apart from Storyteller so that updating one never restarts the other.
+services:
+  readeck:
+    image: codeberg.org/readeck/readeck:latest
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      # Holds config.toml (with a secret key), the database and the articles.
+      - readeck-data:/readeck
+
+volumes:
+  readeck-data:
