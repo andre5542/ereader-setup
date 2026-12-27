@@ -117,7 +117,8 @@ itself a fork of [iceyear's](https://github.com/iceyear/readeck.koplugin).
 Know this before you install it:
 
 - **No releases.** The fixes over iceyear's plugin come mostly from one author,
-  viktomas. Nothing updates it by itself: to update, install it again.
+  viktomas. Nothing updates it by itself: to update, choose
+  `Storyteller > Readeck plugin updates`.
 - **Why not the original:** it saves the wrong words, or nothing, for many
   highlights after a link or italics. In the same test it got 3 of 8 right, and
   viktomas's version, which this fork keeps, got 8 of 8.
@@ -126,22 +127,41 @@ Know this before you install it:
 
 ### Install
 
+With the Storyteller plugin **1.3.6 or later**, on the Kindle:
+
+1. If the version in `Storyteller > Plugin updates` is older, update it there
+   first.
+2. Choose `Storyteller > Install the Readeck plugin`, then **Install**. It
+   needs Wi-Fi with Internet access.
+3. Choose **Restart**. Readeck is then in the tools menu (the crossed tools),
+   next to Storyteller, sometimes on a second page.
+4. Create an empty folder for the articles, for example `Readeck`: press **+**
+   at the top right of KOReader's file browser, then **New folder**. Use it for
+   nothing else: the plugin can delete files in it.
+
+<img src="images/readeck-kindle-install.png" width="800" alt="KOReader: the Install the Readeck plugin entry, its question, the result with a Restart button, and Readeck in the tools menu" />
+
+If Readeck is already there, the entry reads **Readeck plugin updates**. An
+update keeps the settings, the sign-in and the articles. A download that fails
+changes nothing.
+
+### Install by hand
+
+Only if the steps above don't work:
+
 1. Download [the fork's `main`](https://github.com/andre5542/readeck-koplugin/archive/refs/heads/main.zip)
    and unzip it.
 2. Open the unzipped folder. Copy only the `readeck.koplugin` folder **inside
    it** to `koreader/plugins/` on the Kindle, so that you have
    `koreader/plugins/readeck.koplugin/main.lua`.
-3. Create an empty folder for the articles, for example `Readeck`. Use it for
-   nothing else: the plugin can delete files in it.
-4. Restart KOReader. The plugin is in the tools menu (the crossed tools), under
-   **Readeck**, sometimes on a second page.
+3. Restart KOReader, then create the folder for the articles as in step 4 above.
 
 ### Sign in
 
 1. In `Readeck > Settings > Configure Readeck server`, set the server URL to
    `http://<server's LAN IP>:8000`.
 2. In `Readeck > Settings > Article selection`, set **Download folder** to the
-   folder from step 3 above.
+   folder you made for the articles.
 3. Open `Readeck > Settings > Authentication > Authorize with OAuth`. On your
    phone or computer, open the address it shows (or scan **Show QR**), enter the
    code and authorize.
@@ -200,7 +220,8 @@ Good to know:
 | The sign-in code expired | Click **Sign in** again for a new one |
 | A very long article restarts the X3 | Open it once more. A huge Wikipedia page did this in the emulator, then opened |
 | Progress stays at 0% in Readeck | Check that the build is 2.1.0.63 or later, then let the X3 sleep on the article near Wi-Fi |
-| Readeck isn't in KOReader's tools menu | Check that `koreader/plugins/readeck.koplugin/main.lua` exists, not `readeck-koplugin-main/`, then restart KOReader |
+| The Storyteller menu has no Readeck entry | Update the Storyteller plugin to 1.3.6 or later in `Storyteller > Plugin updates`, then restart KOReader |
+| Readeck isn't in KOReader's tools menu | Restart KOReader. If you copied it by hand, check first that `koreader/plugins/readeck.koplugin/main.lua` exists, not `readeck-koplugin-main/` |
 
 ## What was tested
 
@@ -229,6 +250,7 @@ first: it only contacts the Readeck server that you enter.
 
 | Step | KOReader on Linux | Real Kindle |
 |---|---|---|
+| Installing and updating it from the Storyteller menu (tested December 27) | Works. A failed or damaged download changes nothing | Not tried |
 | Sign-in with a code, or with an API token | Works | Not tried |
 | Downloading articles and reading them with the server off | Works | Not tried |
 | Highlights and notes to Readeck and back, after links, in italics, in French | Works, 8 of 8 | Not tried |
