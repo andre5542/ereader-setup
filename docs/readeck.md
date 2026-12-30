@@ -52,29 +52,24 @@ If Plugin Hub does not work, download `readeck.zip` from the [plugin's releases]
 
 ## 4. Kindle
 
-You need KOReader with the Storyteller plugin 1.3.6 or later, as in [Devices](devices.md#kindle).
-
-### Install
-
-1. Choose `Storyteller > Install the Readeck plugin`, then `Install` and `Restart`. Readeck is then in the tools menu, next to Storyteller.
-2. In KOReader's file browser, press `+`, then `New folder`, and make a folder for the articles. Put nothing else in it, because the plugin can delete files there.
-
-<img src="images/readeck-kindle-install.png" width="800" alt="KOReader: the Install the Readeck plugin entry, its question, the result with a Restart button, and Readeck in the tools menu" />
-
-To update it later, choose `Storyteller > Readeck plugin updates`. Nothing updates it by itself.
+You need KOReader with the Storyteller plugin 1.3.8 or later, as in [Devices](devices.md#kindle).
 
 ### Set up
 
-In `Readeck > Settings`:
+1. Choose `Storyteller > Install the Readeck plugin`, then `Install`.
+2. Choose `Set up`. The address is Storyteller's server with port 8000. If Readeck is on another machine, tap the address and correct it.
+3. Choose `Sign in` and enter your Readeck password. The Kindle does not save it. Or choose `Use a code`, and approve the code on your phone.
+4. Choose `Restart`. Readeck is then in the tools menu, next to Storyteller.
 
-1. In `Configure Readeck server`, enter `http://<server's IP address>:8000`.
-2. In `Article selection`, set `Download folder` to your new folder.
-3. In `Authentication`, choose `Authorize with OAuth`. Open the address on your phone or computer, and enter the code.
-4. In `Article actions`, turn off `Process completion actions when syncing`. If you leave it on, each sync archives the articles that you finished or put on hold, and removes them from the Kindle.
-5. In `Article actions`, turn on `Sync reading progress to Readeck (beta)`. If it is off, progress does not sync.
-6. Leave `Remove local files missing from Readeck` off, unless you want an article that you archive somewhere else to leave the Kindle too.
+<img src="images/readeck-kindle-set-up.png" width="800" alt="KOReader: the question after the install, the address and settings, the sign-in, and the result with a Restart button" />
 
-<img src="images/readeck-kindle-setup.png" width="800" alt="KOReader: signing in with a code, four downloaded articles, and the Article actions settings as advised" />
+The articles go to a `Readeck` folder. Put nothing else in it, because the plugin can delete files there. To change the address or sign in again, choose `Storyteller > Set up Readeck`. To update the plugin, choose `Storyteller > Readeck plugin updates`.
+
+If you set it up in Readeck's own menu instead, open `Readeck > Settings > Article actions`:
+
+- Turn off `Process completion actions when syncing`. If you leave it on, each sync archives the articles that you finished or put on hold, and removes them from the Kindle.
+- Turn on `Sync reading progress to Readeck (beta)`. If it is off, progress does not sync.
+- Leave `Remove local files missing from Readeck` off, unless you want an article that you archive somewhere else to leave the Kindle too.
 
 ### Read
 
@@ -107,4 +102,4 @@ The plugin is [my fork](https://github.com/andre5542/readeck-koplugin/blob/main/
 
 ## What is tested
 
-The Articles screen works on my X3, with Readeck on my server. The Kindle steps only ran in KOReader on a computer, on December 23 and 27, 2026: installation, sign-in, download, highlights, and progress all worked. They still need a test on a real Kindle.
+The Articles screen works on my X3, with Readeck on my server. The Kindle steps only ran in KOReader on a computer, between December 23 and 30, 2026: installation, setup, sign-in, download, highlights, and progress all worked. They still need a test on a real Kindle.
