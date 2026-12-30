@@ -5,7 +5,7 @@ With this setup, you read on the Xteink when you are out and on the Kindle at ho
 Most parts are open-source projects that I forked and changed slightly. I mostly wanted to reach my server from anywhere without opening a port, so the phone app contains a Tailscale proxy. The e-readers can use the same proxy as a relay over Wi-Fi.
 
 > [!WARNING]
-> The Garmin watch does not work for now. On my Forerunner 255S Music, I can sign in and see my books, but every download fails, so you cannot listen to anything yet.
+> The Garmin watch does not work for now. On a real Forerunner 255S Music, the sign-in and the book list work, but every download fails. So you cannot listen to a book on it yet.
 
 | Phone | Kindle | Xteink X3 | Garmin watch, not working yet |
 |---|---|---|---|
