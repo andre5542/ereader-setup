@@ -22,10 +22,6 @@ If you change networks, a device can keep the old answer for up to two minutes.
 
 The library is also an OPDS catalog at `http://storyteller.local:8001/opds/v1`.
 
-<img src="images/same-library.png" width="800" alt="The same nine books on Storyteller's website, in the phone app, on the Kindle, on the X3, and in the watch's list" />
-
-_The same nine test books on each device, from emulators and simulators. The watch is a drawing made from the app's own code._
-
 ## Phone relay
 
 <img src="images/storyteller-app.png" height="400" alt="Storyteller+ on the phone: the books that you are reading, that you can start, and that you added recently" />

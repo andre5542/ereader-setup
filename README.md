@@ -11,7 +11,11 @@ Most parts are open-source projects that I forked and changed slightly. I mostly
 
 In this test, KOReader highlighted a sentence and sent its place to a test server. Each other device then opened the book at the same place by itself. The website and the app show the highlight too. The X3 only lists it with the clippings.
 
-The pictures come from emulators and simulators. The watch is a drawing made from the app's own code. [Devices](docs/devices.md) shows the same library on all of them.
+<img src="docs/images/same-library.png" width="800" alt="The same nine books on Storyteller's website, in the phone app, on the Kindle, on the X3, and in the watch's list" />
+
+This is the same library on each of them, with nine test books.
+
+The pictures come from emulators and simulators. The watch is a drawing made from the app's own code.
 
 ## Guides
 
