@@ -1,9 +1,8 @@
 services:
   web:
-    # Upstream image, still Storyteller 2.14. To run a build of your own fork
-    # instead (see docs/server.md),
-    # replace with e.g.  image: storyteller-fork:<short-sha>
-    image: registry.gitlab.com/storyteller-platform/storyteller:latest
+    # My fork's image, x86-64 only (see docs/server.md). For a build of your own,
+    # use e.g.  image: storyteller-fork
+    image: ghcr.io/andre5542/storyteller:latest
     restart: unless-stopped
     # Optional: run as the user that owns ./data (check with `ls -ln data`).
     # user: "1000:1001"

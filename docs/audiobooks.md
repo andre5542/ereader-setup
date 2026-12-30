@@ -1,49 +1,38 @@
 # AI audiobooks with Kokoro
 
-The Kokoro-82M voice model turns an EPUB into a chaptered `.m4b`. Use your own DRM-free books.
+[storyteller-kokoro](https://github.com/andre5542/storyteller-kokoro) turns an EPUB into an audiobook with Kokoro, an AI voice model. Use your own books, without DRM. Its README has the setup.
 
-## Install and run
+It can do all the work: it finds the books on Storyteller that have no audio, narrates them, uploads the audiobooks, and starts the alignment.
 
-Use [storyteller-kokoro](https://github.com/andre5542/storyteller-kokoro). It
-runs Kokoro directly, so there is nothing else to install. Its README has the
-setup (`setup.sh`, credentials file) and usage.
+## Narrate one book by hand
 
-To narrate one EPUB by hand:
+First narrate one chapter, so you can judge the voice:
 
 ```bash
-.venv/bin/python build.py book.epub --voice af_heart            # whole book
-.venv/bin/python build.py book.epub --only 1 --voice af_heart   # one chapter, to judge the voice
+.venv/bin/python build.py book.epub --only 1 --voice af_heart
+.venv/bin/python build.py book.epub --voice af_heart
 ```
 
-Without `ffmpeg` you get chapter tracks but no `.m4b`. For a GPU, install a
-CUDA build of PyTorch instead of the CPU one in `setup.sh`.
+Then add the audiobook to Storyteller:
+
+1. Add the EPUB and the `.m4b` file as one book.
+2. Open the book and choose `Create readaloud`.
+3. In the web reader, make sure that the highlighted text follows the audio.
+
+The setup installs the CPU version of PyTorch. If you have a GPU, install a version for it instead.
 
 ## Voices
 
-Names start with the language and gender: `af_` is American female, `am_`
-American male, `bf_`/`bm_` British, `ff_` French female. Grades are from the
-[model's voice list](https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md).
+The grades come from the [model's voice list](https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md).
 
 | Voice | Accent | Grade |
 |---|---|---|
-| `af_heart` | American | A |
-| `af_bella` | American | A- |
-| `af_nicole` | American | B- |
+| `af_heart` | American, female | A |
+| `af_bella` | American, female | A- |
+| `af_nicole` | American, female | B- |
 | `am_michael`, `am_fenrir`, `am_puck` | American, male | C+ |
-| `bf_emma` | British | B- |
+| `bf_emma` | British, female | B- |
 | `bm_george`, `bm_fable` | British, male | C |
-| `ff_siwis` | French (the only one) | B- |
+| `ff_siwis` | French, female | B- |
 
-For French, compare a paid service (such as ElevenLabs) before settling on
-Kokoro.
-
-## Add it to Storyteller
-
-1. Add the original EPUB and the `.m4b` as one book.
-2. Open the book and choose **Create readaloud**.
-3. Check in the web reader that highlighting follows the audio.
-
-## Automation
-
-storyteller-kokoro also does the whole loop: it picks books from Storyteller
-that have no audio, narrates them, uploads the `.m4b` and starts alignment.
+`ff_siwis` is the only French voice. For French books, compare it with a paid service such as ElevenLabs before you narrate many.
