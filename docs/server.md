@@ -13,6 +13,10 @@ This part is for a new machine that is also a NAS.
 
 [`server/compose.yaml`](../server/compose.yaml) uses my fork's image, `ghcr.io/andre5542/storyteller:latest`. It follows the Storyteller 3 beta and [adds features](https://github.com/andre5542/storyteller/blob/main/docs/fork-changes.md#server-changes) such as highlight sync and reading stats.
 
+<img src="images/storyteller-stats.png" width="700" alt="Reading stats: this week, the streak, a calendar of 12 months, and the time for each book and device" />
+
+_The reading stats of the fork, with made-up data._
+
 Install Docker, then start the server from the `server/` folder:
 
 ```bash
@@ -23,6 +27,10 @@ sudo docker compose up -d
 ```
 
 Make the key only once, keep a copy, and never commit it. Then open `http://localhost:8001` and create the admin account.
+
+<img src="images/storyteller-library.png" width="700" alt="The library on Storyteller's website, with nine books" />
+
+_The library on Storyteller's website, with test books._
 
 ### Running the fork's server image
 

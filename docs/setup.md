@@ -20,9 +20,10 @@ KOReader needs a jailbroken Kindle. Follow [kindlemodding.org](https://kindlemod
 
 ## 5. Extras
 
-- [Garmin watch](https://github.com/andre5542/WatchShelf/blob/main/docs/storyteller-install.md), which needs the fork's server
 - [Articles saved in Firefox](readeck.md), on the Xteink or the Kindle
 - [AI narration](audiobooks.md) for books with no audiobook
+
+The [Garmin watch](devices.md#garmin-watch) does not work yet.
 
 ## Get the source code
 

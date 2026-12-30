@@ -7,7 +7,7 @@
 | Phone (Storyteller+) | Yes | With the fork's server | Counted by the fork's server |
 | Kindle (KOReader) | Yes | With the fork's server | With the fork's server |
 | Xteink (CrossInk) | Yes | With the fork's server, no notes | With the fork's server |
-| Garmin watch (WatchShelf) | With the fork's server | No | No |
+| Garmin watch (WatchShelf) | [Does not work yet](#garmin-watch) | No | No |
 
 The README lists the [versions that work together](../README.md#versions-that-work-together).
 
@@ -24,9 +24,17 @@ The library is also an OPDS catalog at `http://storyteller.local:8001/opds/v1`.
 
 ## Phone relay
 
+<img src="images/storyteller-app.png" height="400" alt="Storyteller+ on the phone: the books that you are reading, that you can start, and that you added recently" />
+
+_Storyteller+ in an Android emulator, with test books._
+
 The [Storyteller+ README](https://github.com/andre5542/storyteller#set-up-the-phone) has the steps. The relay only forwards the ports that you list. The defaults are `8001` for Storyteller and `5758` for KOSync or BookBridge, so remove the one that you do not use.
 
 ## Kindle
+
+<img src="images/kindle-library.png" height="400" alt="The plugin's library, with nine covers and the progress of each book" /> <img src="images/kindle-reading.png" height="400" alt="A page of Moby-Dick with two highlights" />
+
+_KOReader on a computer, with test books._
 
 You need a jailbroken Kindle with KOReader.
 
@@ -40,6 +48,10 @@ If the Kindle cannot find the server, run `Storyteller > Test connection`. It sa
 
 ## Xteink
 
+<img src="images/x3-library.png" height="400" alt="The Storyteller menu: search, currently reading, all books, collections, series, and authors" /> <img src="images/x3-sync.png" height="400" alt="The sync question, with the place of the phone and the place of the reader" /> <img src="images/x3-articles.png" height="400" alt="The Articles screen, with Sync, Download articles, and two articles" />
+
+_The X3 simulator, with test books: the Storyteller library, the question when two devices are at different places, and the articles._
+
 CrossInk 2.0.0.52, the stable release, is tested on an X3. The other models only ran in the simulator.
 
 1. Back up the current firmware, then [install CrossInk](https://github.com/andre5542/crossink-storyteller/blob/main/docs/installation.md#installing-this-storyteller-fork).
@@ -50,6 +62,17 @@ CrossInk 2.0.0.52, the stable release, is tested on an X3. The other models only
 `Auto Sync` in the same settings syncs a book when you open or close it. [CrossInk's Storyteller page](https://github.com/andre5542/crossink-storyteller/blob/main/docs/storyteller.md) has the rest.
 
 I do not know yet if a real X3 can find `storyteller.local`. If it cannot, use the IP address of the phone or the server. In Nightly 2.1.0.61 and later, `Settings > System > Advanced > Self-test` tries the name.
+
+## Garmin watch
+
+> [!WARNING]
+> This does not work for now. On a real Forerunner 255S Music, sign-in and the book list work through the phone's relay, but every download fails. So you cannot listen to a book on the watch yet.
+
+<img src="images/watch-sign-in.png" height="200" alt="The watch shows an address and a code to approve on the phone" />
+
+_A drawing made from the app's own code, not a photo._
+
+The app is [WatchShelf](https://github.com/andre5542/WatchShelf). If you want to try it anyway, follow its [install steps](https://github.com/andre5542/WatchShelf/blob/main/docs/storyteller-install.md).
 
 ## Saved articles
 
