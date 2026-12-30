@@ -127,19 +127,25 @@ Know this before you install it:
 
 ### Install
 
-With the Storyteller plugin **1.3.6 or later**, on the Kindle:
+With the Storyteller plugin **1.3.8 or later**, on the Kindle:
 
 1. If the version in `Storyteller > Plugin updates` is older, update it there
    first.
 2. Choose `Storyteller > Install the Readeck plugin`, then **Install**. It
    needs Wi-Fi with Internet access.
-3. Choose **Restart**. Readeck is then in the tools menu (the crossed tools),
-   next to Storyteller, sometimes on a second page.
-4. Create an empty folder for the articles, for example `Readeck`: press **+**
-   at the top right of KOReader's file browser, then **New folder**. Use it for
-   nothing else: the plugin can delete files in it.
+3. Choose **Set up**. Check the address: it is Storyteller's server with port
+   8000. The other lines already have the values this guide recommends. Tap a
+   line to change it.
+4. Choose **Sign in** and enter your Readeck password. It isn't saved on the
+   Kindle. Or choose **Use a code** and approve the code on your phone.
+5. Choose **Restart**. Readeck is then in the tools menu (the crossed tools),
+   next to Storyteller, sometimes on a second page. Go on to [Read](#read-1).
 
-<img src="images/readeck-kindle-install.png" width="800" alt="KOReader: the Install the Readeck plugin entry, its question, the result with a Restart button, and Readeck in the tools menu" />
+<img src="images/readeck-kindle-set-up.png" width="800" alt="KOReader: the question after the install, the address and settings, the sign-in, and the result with a Restart button" />
+
+Later, `Storyteller > Set up Readeck` changes the address or signs in again. The
+articles go to a `Readeck` folder. Use it for nothing else: the plugin can
+delete files in it.
 
 If Readeck is already there, the entry reads **Readeck plugin updates**. An
 update keeps the settings, the sign-in and the articles. A download that fails
@@ -154,9 +160,13 @@ Only if the steps above don't work:
 2. Open the unzipped folder. Copy only the `readeck.koplugin` folder **inside
    it** to `koreader/plugins/` on the Kindle, so that you have
    `koreader/plugins/readeck.koplugin/main.lua`.
-3. Restart KOReader, then create the folder for the articles as in step 4 above.
+3. Restart KOReader. Then choose `Storyteller > Set up Readeck`, or follow the
+   next two sections.
 
-### Sign in
+### Sign in by hand
+
+Skip this if you used **Set up**. First create an empty folder for the articles:
+press **+** at the top right of KOReader's file browser, then **New folder**.
 
 1. In `Readeck > Settings > Configure Readeck server`, set the server URL to
    `http://<server's LAN IP>:8000`.
@@ -168,7 +178,7 @@ Only if the steps above don't work:
 
 ### Change these settings first
 
-In `Readeck > Settings > Article actions`:
+**Set up** already did the first two. In `Readeck > Settings > Article actions`:
 
 | Setting | Default | Set it to | Why |
 |---|---|---|---|
@@ -220,7 +230,7 @@ Good to know:
 | The sign-in code expired | Click **Sign in** again for a new one |
 | A very long article restarts the X3 | Open it once more. A huge Wikipedia page did this in the emulator, then opened |
 | Progress stays at 0% in Readeck | Check that the build is 2.1.0.63 or later, then let the X3 sleep on the article near Wi-Fi |
-| The Storyteller menu has no Readeck entry | Update the Storyteller plugin to 1.3.6 or later in `Storyteller > Plugin updates`, then restart KOReader |
+| The Storyteller menu has no Readeck entry | Update the Storyteller plugin to 1.3.8 or later in `Storyteller > Plugin updates`, then restart KOReader |
 | Readeck isn't in KOReader's tools menu | Restart KOReader. If you copied it by hand, check first that `koreader/plugins/readeck.koplugin/main.lua` exists, not `readeck-koplugin-main/` |
 
 ## What was tested
@@ -252,6 +262,7 @@ first: it only contacts the Readeck server that you enter.
 |---|---|---|
 | Installing and updating it from the Storyteller menu (tested December 27) | Works. A failed or damaged download changes nothing | Not tried |
 | Sign-in with a code, or with an API token | Works | Not tried |
+| **Set up** from the Storyteller menu: address, settings, sign-in with a password or a code (tested December 30) | Works. A failed sign-in changes nothing | Not tried |
 | Downloading articles and reading them with the server off | Works | Not tried |
 | Highlights and notes to Readeck and back, after links, in italics, in French | Works, 8 of 8 | Not tried |
 | Progress to Readeck | Works, at the next sync | Not tried |
