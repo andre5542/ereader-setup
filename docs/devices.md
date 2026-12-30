@@ -2,111 +2,55 @@
 
 ## What syncs
 
-| | Reading position | Highlights, notes and bookmarks | Reading time |
+| | Reading position | Highlights, notes, and bookmarks | Reading time |
 |---|---|---|---|
-| Phone (Storyteller+) | With the Storyteller server | With the fork's server, Nightly 2.12.0-b39 or later | Counted by the fork's server from the app's positions |
-| Kindle (KOReader) | With the server through the plugin | With the fork's server, plugin 1.2.0 or later | With the fork's server, plugin 1.2.0 or later |
-| Xteink (CrossInk) | With the server | With the fork's server, Nightly 2.0.0.56 or later (`Sync Clippings`) | With the fork's server, Nightly 2.0.0.56 or later (`Include Stats`) |
-| Garmin watch (WatchShelf) | With the fork's server only, alpha | | |
+| Phone (Storyteller+) | Yes | With the fork's server | Counted by the fork's server |
+| Kindle (KOReader) | Yes | With the fork's server | With the fork's server |
+| Xteink (CrossInk) | Yes | With the fork's server, no notes | With the fork's server |
+| Garmin watch (WatchShelf) | With the fork's server | No | No |
 
-Which versions go together: [README](../README.md#versions-that-work-together).
+The README lists the [versions that work together](../README.md#versions-that-work-together).
 
-## Connections
+## One address
 
-Every device reaches the server one of two ways:
+All devices use `http://storyteller.local:8001`, with `http` and not `https`. Two things can answer to that name:
 
-- **Relay on an allowed Wi-Fi or hotspot.** The phone shares its Tailscale
-  connection with the Kindle and Xteink on its hotspot or on a Wi-Fi network
-  you allowed. See [Phone relay](#phone-relay).
-- **Home network, once `storyteller.local` is set up.** The phone, Kindle and
-  Xteink all reach the server directly. See
-  [server.md](server.md#publish-storytellerlocal).
+- Away from home, the phone. Storyteller+ contains a relay that shares its Tailscale connection on the phone's hotspot, or on a Wi-Fi network that you allow.
+- At home, the server, after you [publish the name](server.md#publish-storytellerlocal). If something else on the network already answers to the name, the phone stays quiet.
 
-## Addresses
+If you change networks, a device can keep the old answer for up to two minutes.
 
-| From | Storyteller address |
-|---|---|
-| Storyteller+ with **Switch automatically** on | `http://storyteller.local:8001` (uses the relay at `127.0.0.1:8001` while connected) |
-| E-readers | `http://storyteller.local:8001` |
-| OPDS catalog | `http://storyteller.local:8001/opds/v1` |
-
-Use `http://`, not `https://`. With the relay off or disconnected, the app uses
-`storyteller.local` directly, so the server must publish that name. Android only
-looks up `.local` names over Wi-Fi. The
-[fork's README](https://github.com/andre5542/storyteller#readme) is the current
-reference for the relay.
+The library is also an OPDS catalog at `http://storyteller.local:8001/opds/v1`.
 
 ## Phone relay
 
-1. In Storyteller+, open **Settings > Tailscale relay**, turn it on and log in.
-2. Enter the server's Tailscale IP or MagicDNS name and save.
-3. Under **Who can use it**, turn on **Hotspot**. For Wi-Fi, turn on **Wi-Fi
-   network**, tap **Allow location access** (choose Precise), join the network
-   and tap **Share on "name"**.
-4. Under **This phone**, turn on **Switch automatically**. If the app's server
-   is saved neither as `storyteller.local` nor as the relay's Tailscale address,
-   change it to `http://storyteller.local:8001`.
-5. In the Tailscale admin console, turn off key expiry for `storyteller-relay`.
-
-- Only the server and the listed ports are forwarded. The defaults are `8001`
-  (Storyteller) and `5758` (KOSync/BookBridge). Remove ports you don't use.
-- Reading Wi-Fi names needs Android's location permission.
-- Mobile data and VPNs are never shared.
-
-## How `storyteller.local` works (mDNS)
-
-- The relay answers on UDP 5353. This is needed because the hotspot's address
-  can change (Android 11 and later pick it at random).
-- If another device answers the name on a network, the relay stays quiet there.
-  It checks about once a minute and holds off for 150 seconds after the last
-  answer.
-- Clients can keep the phone's answer for up to 120 seconds (simple resolvers
-  get 10), so expect a short failure window after switching networks.
-- **At home without the phone,** the server must answer the name itself. See
-  [server.md](server.md#publish-storytellerlocal).
+The [Storyteller+ README](https://github.com/andre5542/storyteller#set-up-the-phone) has the steps. The relay only forwards the ports that you list. The defaults are `8001` for Storyteller and `5758` for KOSync or BookBridge, so remove the one that you do not use.
 
 ## Kindle
 
-Needs a jailbreak and KOReader. Follow
-[kindlemodding.org/jailbreaking](https://kindlemodding.org/jailbreaking/) first.
+You need a jailbroken Kindle with KOReader.
 
-1. Install the [Storyteller plugin](https://github.com/andre5542/storyteller-koreader-plugin)
-   (this setup's fork of [xrishox's plugin](https://github.com/xrishox/Storyteller-Koreader-Plugin))
-   in `koreader/plugins/` as `storyteller.koplugin`. It can update itself
-   from its own menu (**Plugin updates**).
-2. Copy [`2-mdns-local.lua`](https://github.com/andre5542/storyteller/blob/main/koreader/2-mdns-local.lua)
-   to `koreader/patches/` and restart KOReader. The Kindle can't look up
-   `.local` names without it. The patch also adds a firewall rule for the
-   replies, which lasts until the Kindle restarts (KOReader adds it again).
-3. Set the plugin's server to `http://storyteller.local:8001` and log in.
-4. Download books through the plugin. It only syncs books it downloaded.
-   To save space, pick the plain EPUB, not the much larger read-aloud.
+1. Download `storyteller.koplugin-<version>.zip` from the [plugin's releases](https://github.com/andre5542/storyteller-koreader-plugin/releases/latest), and unzip it in `koreader/plugins/`. Later, it updates itself with `Storyteller > Plugin updates`.
+2. Copy [`2-mdns-local.lua`](https://github.com/andre5542/storyteller/blob/main/koreader/2-mdns-local.lua) to `koreader/patches/`. Without this patch, the Kindle cannot find `.local` names.
+3. Restart KOReader.
+4. In `Tools > Storyteller`, set the server to `http://storyteller.local:8001`. Then choose `Link device`, and enter the code on the page that it shows.
+5. Download your books with the plugin, because it only syncs the books that it downloaded. To save space, choose the standard EPUB and not the read-aloud.
 
-### If the name doesn't resolve
+If the Kindle cannot find the server, run `Storyteller > Test connection`. It says which step fails and what to try. For more detail, look for `mdns-local` in `koreader/crash.log`, or for `mdns:` in the relay log on the phone.
 
-- Phone relay log, lines starting `mdns:`. They show whether it's answering,
-  couldn't start, or replied to the Kindle.
-- On the Kindle: `grep mdns-local /mnt/us/koreader/crash.log`.
+## Xteink
 
-To read articles saved in Firefox, see [readeck.md](readeck.md#4-kindle).
+CrossInk 2.0.0.52, the stable release, is tested on an X3. The other models only ran in the simulator.
 
-## Xteink (CrossInk)
+1. Back up the current firmware, then [install CrossInk](https://github.com/andre5542/crossink-storyteller/blob/main/docs/installation.md#installing-this-storyteller-fork).
+2. In `Settings > System > Sync Server`, set `Server Type` to `Storyteller` and enter the server's address.
+3. Choose `Link with code`, and approve the code on your phone.
+4. Download your books in `File Transfer > Storyteller`.
 
-Tested on an Xteink X3 (the stable release) and in the simulator; the other
-Xteink models have only run in the simulator. Back up the current firmware
-before flashing.
+`Auto Sync` in the same settings syncs a book when you open or close it. [CrossInk's Storyteller page](https://github.com/andre5542/crossink-storyteller/blob/main/docs/storyteller.md) has the rest.
 
-1. In the sync settings, choose **Storyteller** as the sync server type.
-2. Enter the server address, username and password.
-3. In a book, use **Sync Book**.
-4. Browse books in **File Transfer > Storyteller**. `Download all` queues every
-   book in a list; leaving the screen pauses it.
+I do not know yet if a real X3 can find `storyteller.local`. If it cannot, use the IP address of the phone or the server. In Nightly 2.1.0.61 and later, `Settings > System > Advanced > Self-test` tries the name.
 
-With the fork's server, Nightly 2.0.0.56 and later can also send clippings
-(`Sync Clippings`) and reading time (`Include Stats`); older builds, or
-upstream Storyteller, keep them on the device. Whether this firmware resolves
-`storyteller.local` on real hardware is unconfirmed. If it doesn't, use the
-phone's current IP address. The Nightly self-test (2.1.0.61 and later,
-`Settings > System > Advanced > Self-test`) checks both addresses.
+## Saved articles
 
-To read articles saved in Firefox, see [readeck.md](readeck.md).
+To read articles that you saved in Firefox on the Xteink or the Kindle, see [Saved articles with Readeck](readeck.md).

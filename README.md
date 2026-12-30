@@ -43,7 +43,7 @@ flowchart TD
 | [CrossInk](https://github.com/andre5542/crossink-storyteller), the Xteink firmware | [2.0.0.52](https://github.com/andre5542/crossink-storyteller/releases/tag/v2.0.0.52) | [Nightly](https://github.com/andre5542/crossink-storyteller/releases) | [List](https://github.com/andre5542/crossink-storyteller/blob/main/docs/fork-changes.md) |
 | [Kindle plugin](https://github.com/andre5542/storyteller-koreader-plugin), from [xrishox's plugin](https://github.com/xrishox/Storyteller-Koreader-Plugin) | None | [Latest release](https://github.com/andre5542/storyteller-koreader-plugin/releases/latest) | [List](https://github.com/andre5542/storyteller-koreader-plugin/blob/main/docs/fork-changes.md) |
 | [Kindle `.local` patch](https://github.com/andre5542/storyteller/blob/main/koreader/2-mdns-local.lua), which finds the server or the relay | None | `main` | |
-| [WatchShelf](https://github.com/andre5542/WatchShelf), the Garmin app (StoryShelf alpha in the store) | None | [0.3.1](https://github.com/andre5542/WatchShelf/releases/tag/watch-v0.3.1) | [List](https://github.com/andre5542/WatchShelf/blob/main/docs/fork-changes.md) |
+| [WatchShelf](https://github.com/andre5542/WatchShelf), the Garmin app (StoryShelf alpha in the store) | None | [Newest alpha](https://github.com/andre5542/WatchShelf/releases) | [List](https://github.com/andre5542/WatchShelf/blob/main/docs/fork-changes.md) |
 | [Kokoro narration](https://github.com/andre5542/storyteller-kokoro) | None | `main` | |
 | Readeck plugins for the [Xteink](https://github.com/TranquilMarmot/crosspoint-readeck) and the [Kindle](https://github.com/andre5542/readeck-koplugin) | None | See [the guide](docs/readeck.md) | [Kindle list](https://github.com/andre5542/readeck-koplugin/blob/main/docs/fork-changes.md) |
 
@@ -77,5 +77,5 @@ These still need a test or a decision:
 
 - [ ] The rest of CrossInk 2.1.0.60 and later on the X3
 - [ ] Kindle plugin 1.3.0 and later on the Kindle, and Readeck there
-- [ ] WatchShelf on a watch
+- [ ] Downloads to a Garmin watch. Sign-in and the book list work there, but the first downloads failed.
 - [ ] The [new server](docs/server.md#new-server), and [where alignment runs](docs/server.md#alignment)
