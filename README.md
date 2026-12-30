@@ -7,11 +7,15 @@ Most parts are open-source projects that I forked and changed slightly. I mostly
 > [!WARNING]
 > The Garmin watch does not work for now. On a real Forerunner 255S Music, the sign-in and the book list work, but every download fails. So you cannot listen to a book on it yet.
 
-| Phone | Kindle | Xteink X3 | Garmin watch, not working yet |
-|---|---|---|---|
-| <img src="docs/images/storyteller-app.png" height="300" alt="Storyteller+ on the phone: the books that you are reading, that you can start, and that you added recently" /> | <img src="docs/images/kindle-library.png" height="300" alt="The library of the Storyteller plugin on the Kindle, with nine covers and the progress of each book" /> | <img src="docs/images/x3-library.png" height="300" alt="The Storyteller menu on the X3: search, currently reading, all books, collections, series, and authors" /> | <img src="docs/images/watch-sign-in.png" height="200" alt="The watch shows an address and a code to approve on the phone" /> |
+<img src="docs/images/same-place.png" width="800" alt="The same page of Alice in Wonderland on Storyteller's website, in the phone app, on the Kindle, and on the X3, all at 45%. The watch shows its list of books." />
 
-These pictures come from emulators and simulators, with test books. The watch picture is a drawing made from the app's own code.
+In this test, KOReader highlighted a sentence and sent its place to a test server. Each other device then opened the book at the same place by itself. The website and the app show the highlight too. The X3 only lists it with the clippings.
+
+<img src="docs/images/same-library.png" width="800" alt="The same nine books on Storyteller's website, in the phone app, on the Kindle, on the X3, and in the watch's list" />
+
+This is the same library on each of them, with nine test books.
+
+The pictures come from emulators and simulators. The watch is a drawing made from the app's own code.
 
 ## Guides
 
