@@ -7,7 +7,7 @@
 | Phone (Storyteller+) | Yes | With the fork's server | Counted by the fork's server |
 | Kindle (KOReader) | Yes | With the fork's server | With the fork's server |
 | Xteink (CrossInk) | Yes | With the fork's server, no notes | With the fork's server |
-| Garmin watch (WatchShelf) | [Does not work yet](#garmin-watch) | No | No |
+| Garmin watch (WatchShelf) | [A test, at home](#garmin-watch) | No | No |
 
 The README lists the [versions that work together](../README.md#versions-that-work-together).
 
@@ -66,13 +66,28 @@ I do not know yet if a real X3 can find `storyteller.local`. If it cannot, use t
 ## Garmin watch
 
 > [!WARNING]
-> This does not work for now. On a real Forerunner 255S Music, sign-in and the book list work through the phone's relay, but every download fails. So you cannot listen to a book on the watch yet.
+> This is still a test, on one watch: a Forerunner 255S Music.
 
 <img src="images/watch-sign-in.png" height="200" alt="The watch shows an address and a code to approve on the phone" />
 
 _A drawing made from the app's own code, not a photo._
 
-The app is [WatchShelf](https://github.com/andre5542/WatchShelf). If you want to try it anyway, follow its [install steps](https://github.com/andre5542/WatchShelf/blob/main/docs/storyteller-install.md).
+The app is [WatchShelf](https://github.com/andre5542/WatchShelf). To try it, follow its [install steps](https://github.com/andre5542/WatchShelf/blob/main/docs/storyteller-install.md#without-an-https-address-a-test).
+
+What works on that watch:
+
+- Sign-in and the book list, through the phone's relay
+- Downloads over home Wi-Fi, from the IP address of the server
+- Playback, and your place goes back to the server
+
+What does not work, or is not tested:
+
+- A name such as `storyteller.local` as the download address. Use the IP address.
+- Downloads away from home
+- A whole book from start to end
+- The Forerunner 255 Music
+
+In Docker, the server does not know its own address. To let it fill in the address on the watch, set `WATCH_HOME_URL` in [`compose.yaml`](../server/compose.yaml), then sign in again on the watch. This part is new and not tested on a real watch yet.
 
 ## Saved articles
 

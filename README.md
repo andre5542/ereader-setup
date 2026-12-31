@@ -5,7 +5,7 @@ With this setup, you read on the Xteink when you are out and on the Kindle at ho
 Most parts are open-source projects that I forked and changed slightly. I mostly wanted to reach my server from anywhere without opening a port, so the phone app contains a Tailscale proxy. The e-readers can use the same proxy as a relay over Wi-Fi.
 
 > [!WARNING]
-> The Garmin watch does not work for now. On a real Forerunner 255S Music, the sign-in and the book list work, but every download fails. So you cannot listen to a book on it yet.
+> The Garmin watch is still a test. On a real Forerunner 255S Music, books download over home Wi-Fi and play. Nobody has played a whole book yet, and downloads away from home do not work. See [what works](docs/devices.md#garmin-watch).
 
 <img src="docs/images/same-place.png" width="800" alt="The same page of Alice in Wonderland on Storyteller's website, in the phone app, on the Kindle, and on the X3, all at 45%. The watch shows its list of books." />
 
@@ -42,7 +42,7 @@ flowchart TD
     kindle["Kindle + KOReader"]
     xteink["Xteink + CrossInk"]
   end
-  server <-- "/api/watch" --> watch["Garmin watch: WatchShelf<br/>(downloads do not work yet)"]
+  server <-- "/api/watch" --> watch["Garmin watch: WatchShelf<br/>(a test, downloads at home only)"]
   classDef optional stroke-dasharray: 2 4
   class tts,ghost,watch optional
 ```
@@ -56,7 +56,7 @@ flowchart TD
 | [CrossInk](https://github.com/andre5542/crossink-storyteller), the Xteink firmware | [2.0.0.52](https://github.com/andre5542/crossink-storyteller/releases/tag/v2.0.0.52) | [Nightly](https://github.com/andre5542/crossink-storyteller/releases) | [List](https://github.com/andre5542/crossink-storyteller/blob/main/docs/fork-changes.md) |
 | [Kindle plugin](https://github.com/andre5542/storyteller-koreader-plugin), from [xrishox's plugin](https://github.com/xrishox/Storyteller-Koreader-Plugin) | None | [Latest release](https://github.com/andre5542/storyteller-koreader-plugin/releases/latest) | [List](https://github.com/andre5542/storyteller-koreader-plugin/blob/main/docs/fork-changes.md) |
 | [Kindle `.local` patch](https://github.com/andre5542/storyteller/blob/main/koreader/2-mdns-local.lua), which finds the server or the relay | None | `main` | |
-| [WatchShelf](https://github.com/andre5542/WatchShelf), the Garmin app. It cannot download books yet. | None | [Newest alpha](https://github.com/andre5542/WatchShelf/releases) | [List](https://github.com/andre5542/WatchShelf/blob/main/docs/fork-changes.md) |
+| [WatchShelf](https://github.com/andre5542/WatchShelf), the Garmin app. It is a test. | None | [Newest alpha](https://github.com/andre5542/WatchShelf/releases) | [List](https://github.com/andre5542/WatchShelf/blob/main/docs/fork-changes.md) |
 | [Kokoro narration](https://github.com/andre5542/storyteller-kokoro) | None | `main` | |
 | Readeck plugins for the [Xteink](https://github.com/TranquilMarmot/crosspoint-readeck) and the [Kindle](https://github.com/andre5542/readeck-koplugin) | None | See [the guide](docs/readeck.md) | [Kindle list](https://github.com/andre5542/readeck-koplugin/blob/main/docs/fork-changes.md) |
 
@@ -76,7 +76,9 @@ Every device talks only to the server, so each device only has to match the serv
 | Reading time | Fork, December 17 | Kindle plugin 1.2.0, CrossInk Nightly with `Reading Stats` on |
 | Covers on the X3 and X4 | Fork | CrossInk 2.0.0.52 |
 | Gutenberg browsing and audio versions | Fork | The app |
-| Garmin watch, only sign-in and the book list | Fork, December 20 | WatchShelf 0.2.0 |
+| Garmin watch, sign-in and the book list | Fork, December 20 | WatchShelf 0.2.0 |
+| Garmin watch, downloads on home Wi-Fi | Fork, December 20 | WatchShelf 0.3.4 |
+| Garmin watch, download address filled in by the server | Fork, December 31 | WatchShelf 0.3.5 |
 | Articles screen for Readeck | A Readeck server | CrossInk 2.1.0.72 |
 | Kokoro narration | Any with the `/api/v2` book API | |
 
@@ -90,5 +92,5 @@ These still need a test or a decision:
 
 - [ ] The rest of CrossInk 2.1.0.60 and later on the X3
 - [ ] Kindle plugin 1.3.0 and later on the Kindle, and Readeck there
-- [ ] Downloads to the Garmin watch, which fail on a real one
+- [ ] A whole book on the Garmin watch, and downloads away from home
 - [ ] The [new server](docs/server.md#new-server), and [where alignment runs](docs/server.md#alignment)
