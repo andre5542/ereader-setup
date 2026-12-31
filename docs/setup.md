@@ -23,7 +23,7 @@ KOReader needs a jailbroken Kindle. Follow [kindlemodding.org](https://kindlemod
 - [Articles saved in Firefox](readeck.md), on the Xteink or the Kindle
 - [AI narration](audiobooks.md) for books with no audiobook
 
-The [Garmin watch](devices.md#garmin-watch) does not work yet.
+The [Garmin watch](devices.md#garmin-watch) is still a test. It downloads books only on your home Wi-Fi.
 
 ## Get the source code
 
